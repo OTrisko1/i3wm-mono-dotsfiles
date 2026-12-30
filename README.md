@@ -6,7 +6,7 @@ Arch · i3wm · Polybar · Alacritty · Rofi · Fastfetch · Thunar
 ## Install
 ```bash
 git https:// github.com/OTrisko1/i3wm-mono-dotsfiles
-cd 93wm-mono-dotsfiles
+cd i3wm-mono-dotsfiles
 chmod +x install.sh
 ./install.sh
 ```
