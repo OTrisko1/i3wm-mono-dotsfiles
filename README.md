@@ -11,6 +11,18 @@ chmod +x install.sh
 ./install.sh
 ```
 
+## ADDONS
+Suckless Terminal/Simple terminal
+lightweight terminal only ate 5 mb
+ HOW TO INSTALL:
+- sudo pacman -S --needed base-devel git libx11 libxft
+- git clone https://git.suckless.org/st ~/st
+cd ~/st
+- sudo make clean install
+
+open up the dotfiles-mono and then type
+bash st-mono.sh
+and now your simple terminal is ready!   
 ## Keybinding
 | button | function |
 |---|---|
@@ -25,7 +37,7 @@ chmod +x install.sh
 | Super+Shift+Space | Floating / tiling |
 | Super+r | Mode resize |
 | Super+Shift+s | Screenshot |
-
+| Super+I | simple terminal only 5mb ram
 ## Requirements
 - any distro with X11 i3wm
 - menu settings ('Super+O') need 'python','python-gobject','gtk3', and 'xorg-xrandr'
