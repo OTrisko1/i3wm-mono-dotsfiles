@@ -25,3 +25,16 @@ chmod +x install.sh
 | Super+Shift+Space | Floating / tiling |
 | Super+r | Mode resize |
 | Super+Shift+s | Screenshot |
+
+## Requirements
+- any distro with X11 i3wm
+- menu settings ('Super+O') need 'python','python-gobject','gtk3', and 'xorg-xrandr'
+
+all dependency automatic installed with 'install.sh' . this script also installed firefox
+change config with the same name (backup on '~/.dotfiles-backup/'),and adding 'fastfetch' to '.bashrc'
+EOF
+
+"" MESSAGE FROM ME
+- if there are some bugs,please forgive me, because this is my first time i've made my own dotsfiles, Claude still helped a little and i did
+the rest myself 
+thanks for using my dotsfiles and give me star :) 
