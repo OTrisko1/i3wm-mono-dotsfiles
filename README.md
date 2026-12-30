@@ -14,12 +14,12 @@ chmod +x install.sh
 ## ADDONS
 Suckless Terminal/Simple terminal
 lightweight terminal only ate 5 mb
- HOW TO INSTALL:
+''' HOW TO INSTALL:
 - sudo pacman -S --needed base-devel git libx11 libxft
 - git clone https://git.suckless.org/st ~/st
 cd ~/st
 - sudo make clean install
-
+'''
 open up the dotfiles-mono and then type
 bash st-mono.sh
 and now your simple terminal is ready!   
