@@ -38,6 +38,10 @@ and now your simple terminal is ready!
 | Super+r | Mode resize |
 | Super+Shift+s | Screenshot |
 | Super+I | simple terminal only 5mb ram
+## how to change the wallpaper
+first click Super+Shift+W and then click the wallpaper you want
+and then click the M button and then click a Q button to confirm it
+
 ## Requirements
 - any distro with X11 i3wm
 - menu settings ('Super+O') need 'python','python-gobject','gtk3', and 'xorg-xrandr'
