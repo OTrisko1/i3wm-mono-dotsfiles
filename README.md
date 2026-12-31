@@ -44,7 +44,7 @@ and then click the M button and then click a Q button to confirm it
 
 ## Requirements
 - any distro with X11 i3wm
-- menu settings ('Super+O') need 'python','python-gobject','gtk3', and 'xorg-xrandr'
+- menu settings ('Super+O') need 'RUST','gtk4', and 'xorg-xrandr'
 
 all dependency automatic installed with 'install.sh' . this script also installed firefox
 change config with the same name (backup on '~/.dotfiles-backup/'),and adding 'fastfetch' to '.bashrc'
