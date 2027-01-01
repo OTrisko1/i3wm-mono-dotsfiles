@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Display settings can be kept (saved for i3 start) and revert after 15 seconds otherwise.
+
 ## 0.3.0
 
 - Added Power & screen (auto-lock, screen off, keep awake).

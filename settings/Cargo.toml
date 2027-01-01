@@ -1,6 +1,6 @@
 [package]
 name = "minimal-settings-i3"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 rust-version = "1.87"
 description = "A small GTK4 settings utility for Arch Linux, i3 and X11"

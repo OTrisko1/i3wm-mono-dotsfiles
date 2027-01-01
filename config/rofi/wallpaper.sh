@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 dir="$HOME/Pictures/Wallpapers"
-if [ "${1:-}" = "--restore" ]; then
-  if [ -x "$HOME/.fehbg" ]; then exec "$HOME/.fehbg"; fi
-  exec feh --bg-fill "$dir/wired.jpg"
-fi
 shopt -s nullglob nocaseglob
-pilih=$(for f in "$dir"/*.{jpg,jpeg,png}; do
-  [ -e "$f" ] && printf '%s\0icon\x1f%s\n' "$(basename "$f")" "$f"
-done | rofi -dmenu -i -p "Wallpaper" -show-icons -theme "$HOME/.config/rofi/wall.rasi")
+files=("$dir"/*.{jpg,jpeg,png})
+if [ "${1:-}" = "--restore" ]; then
+  if [ -x "$HOME/.fehbg" ] && "$HOME/.fehbg"; then exit 0; fi
+  if [ -e "$dir/wired.jpg" ]; then exec feh --bg-fill "$dir/wired.jpg"; fi
+  if [ ${#files[@]} -gt 0 ]; then exec feh --bg-fill "${files[0]}"; fi
+  exec xsetroot -solid "#151515"
+fi
+if [ ${#files[@]} -eq 0 ]; then
+  mkdir -p "$dir"
+  exec notify-send "No wallpapers yet" "Put images in ~/Pictures/Wallpapers"
+fi
+pilih=$(for f in "${files[@]}"; do printf '%s\0icon\x1f%s\n' "$(basename "$f")" "$f"; done |
+  rofi -dmenu -i -p Wallpaper -show-icons -theme "$HOME/.config/rofi/wall.rasi")
 [ -n "$pilih" ] && feh --bg-fill "$dir/$pilih"

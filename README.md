@@ -5,52 +5,42 @@ Arch · i3wm · Polybar · Alacritty · Rofi · Fastfetch · Thunar
 
 ## Install
 ```bash
-git https:// github.com/OTrisko1/i3wm-mono-dotsfiles
+git clone https://github.com/OTrisko1/i3wm-mono-dotsfiles
 cd i3wm-mono-dotsfiles
-chmod +x install.sh
-./install.sh
+bash install.sh
 ```
+The installer asks: pretty or low-RAM mode, Firefox, Menu Settings, and st.
 
-## ADDONS
-Suckless Terminal/Simple terminal
-lightweight terminal only ate 5 mb
-''' HOW TO INSTALL:
-- sudo pacman -S --needed base-devel git libx11 libxft
-- git clone https://git.suckless.org/st ~/st
-cd ~/st
-- sudo make clean install
-'''
-open up the dotfiles-mono and then type
-bash st-mono.sh
-and now your simple terminal is ready!   
+- `bash check.sh` : collect info when something is wrong
+- `bash uninstall.sh` : restore the config you had before
+
 ## Keybinding
 | button | function |
 |---|---|
+| Super+F1 | show all shortcuts |
 | Super+Enter | Alacritty |
+| Super+i | st (if installed) |
 | Super+d | Launcher |
 | Super+e | Thunar |
-| Super+o | Menu settings (display, keyboard, System Information) |
+| Super+o | Menu settings (if installed) |
 | Super+Shift+w | wallpaper changer |
-| Super+z | hide polybarr/show polybar |
-| Super+Shift+e | Menu power |
+| Super+Shift+p | color picker |
+| Super+Shift+s | screenshot |
+| Super+z | hide/show polybar |
+| Super+Shift+e | power menu |
 | Super+Shift+q | close window |
-| Super+Shift+Space | Floating / tiling |
-| Super+r | Mode resize |
-| Super+Shift+s | Screenshot |
-| Super+I | simple terminal only 5mb ram
-## how to change the wallpaper
-first click Super+Shift+W and then click the wallpaper you want
-and then click the M button and then click a Q button to confirm it
+| Super+Shift+Space | floating / tiling |
+| Super+r | resize mode |
+
+## Wallpaper
+Put images in `~/Pictures/Wallpapers`, press Super+Shift+W, then click one.
 
 ## Requirements
-- any distro with X11 i3wm
-- menu settings ('Super+O') need 'RUST','gtk4', and 'xorg-xrandr'
+- Arch Linux based distro (the installer uses `pacman`) with X11
+- Menu Settings needs Rust 1.87+ (installed automatically; rustup users: `rustup default stable`)
+- The installer replaces config with the same name (backup in `~/.dotfiles-backup/`) and adds `fastfetch` to `.bashrc`
 
-all dependency automatic installed with 'install.sh' . this script also installed firefox
-change config with the same name (backup on '~/.dotfiles-backup/'),and adding 'fastfetch' to '.bashrc'
-EOF
-
-"" MESSAGE FROM ME
+## MESSAGE FROM ME
 - if there are some bugs,please forgive me, because this is my first time i've made my own dotsfiles, Claude still helped a little and i did
 the rest myself 
 thanks for using my dotsfiles and give me star :) 

@@ -141,7 +141,7 @@ fn build_display_page(parent: &ApplicationWindow) -> gtk::Box {
     let page = gtk::Box::new(gtk::Orientation::Vertical, 0);
     page.append(&page_header(
         "Display",
-        "Select a connected monitor, resolution and refresh rate. Changes apply to the current X11 session only.",
+        "Select a connected monitor, resolution and refresh rate. Kept settings are restored when i3 starts.",
         "HARDWARE  /  DISPLAY",
     ));
 
@@ -174,7 +174,7 @@ fn build_display_page(parent: &ApplicationWindow) -> gtk::Box {
     action_row.append(&apply);
     card.append(&action_row);
 
-    let note = label("Display changes are temporary. This page does not write to i3, autorandr, or startup configuration.", Some("help-text"));
+    let note = label("Kept settings are saved to ~/.config/i3/monitors.conf.", Some("help-text"));
     note.set_wrap(true);
     let note_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
     note_box.add_css_class("help-box");
@@ -243,6 +243,7 @@ fn build_display_page(parent: &ApplicationWindow) -> gtk::Box {
     let mode_for_apply = mode_combo.clone();
     let rate_for_apply = rate_combo.clone();
     let parent_for_apply = parent.clone();
+    let refresh_for_apply = refresh_action.clone();
     apply.connect_clicked(move |_| {
         let (Some(output), Some(mode)) = (monitor_for_apply.active_text(), mode_for_apply.active_text()) else {
             show_message(&parent_for_apply, "Select a display mode", "Choose a connected monitor and resolution first.", false);
@@ -250,10 +251,45 @@ fn build_display_page(parent: &ApplicationWindow) -> gtk::Box {
         };
         let rate_text = rate_for_apply.active_text().map(|s| s.to_string());
         let rate = rate_text.as_deref().map(|s| s.trim_end_matches(" Hz"));
-        match display::apply_mode(output.as_str(), mode.as_str(), rate) {
-            Ok(()) => show_message(&parent_for_apply, "Display updated", &format!("{} is now set to {}{}.", output, mode, rate.map(|r| format!(" at {r} Hz")).unwrap_or_default()), false),
-            Err(error) => show_message(&parent_for_apply, "Could not apply display mode", &error, true),
+        // Remember the working mode so it can be restored.
+        let previous = display::query_monitors().ok().and_then(|list| {
+            let monitor = list.into_iter().find(|m| m.name == output.as_str())?;
+            let mode = monitor.modes.into_iter().find(|m| m.current_rate.is_some())?;
+            Some((mode.name, mode.current_rate))
+        });
+        if let Err(error) = display::apply_mode(output.as_str(), mode.as_str(), rate) {
+            show_message(&parent_for_apply, "Could not apply display mode", &error, true);
+            return;
         }
+        let dialog = gtk::AlertDialog::builder()
+            .modal(true)
+            .message("Keep this display setting?")
+            .detail("It reverts in 15 seconds unless you keep it.")
+            .buttons(["Revert", "Keep"])
+            .cancel_button(0)
+            .default_button(0)
+            .build();
+        let cancel = gtk::gio::Cancellable::new();
+        let timeout_cancel = cancel.clone();
+        gtk::glib::timeout_add_seconds_local_once(15, move || timeout_cancel.cancel());
+        let window = parent_for_apply.clone();
+        let (output, mode) = (output.to_string(), mode.to_string());
+        let rate = rate.map(str::to_string);
+        let refresh_after = refresh_for_apply.clone();
+        dialog.choose(Some(&parent_for_apply), Some(&cancel), move |answer| {
+            if answer == Ok(1) {
+                if let Some(rate) = rate.as_deref() {
+                    if let Err(error) = display::save_choice(&output, &mode, rate) {
+                        show_message(&window, "Applied but not saved", &error, true);
+                    }
+                }
+            } else if let Some((old_mode, old_rate)) = &previous {
+                if let Err(error) = display::apply_mode(&output, old_mode, old_rate.as_deref()) {
+                    show_message(&window, "Could not revert", &error, true);
+                }
+            }
+            refresh_after();
+        });
     });
 
     refresh_action();

@@ -1,4 +1,4 @@
-use crate::util::command_stdout;
+use crate::util::{backup_file, command_stdout, write_atomic, xdg_config_home};
 
 #[derive(Clone, Debug)]
 pub struct Mode {
@@ -106,9 +106,38 @@ pub fn apply_mode(output: &str, mode: &str, rate: Option<&str>) -> Result<(), St
     }
 }
 
+/// Replaces the saved line for one output and keeps the others.
+pub fn updated_choices(old: &str, output: &str, mode: &str, rate: &str) -> String {
+    let mut lines: Vec<String> = old
+        .lines()
+        .filter(|line| line.split_whitespace().next().is_some_and(|name| name != output))
+        .map(str::to_string)
+        .collect();
+    lines.push(format!("{output} {mode} {rate}"));
+    lines.join("\n") + "\n"
+}
+
+/// Saved choices are read by ~/.config/i3/monitor.sh on every i3 start.
+pub fn save_choice(output: &str, mode: &str, rate: &str) -> Result<(), String> {
+    let path = xdg_config_home().join("i3/monitors.conf");
+    let old = std::fs::read_to_string(&path).unwrap_or_default();
+    backup_file(&path).map_err(|e| format!("Could not back up {}: {e}", path.display()))?;
+    write_atomic(&path, &updated_choices(&old, output, mode, rate))
+        .map_err(|e| format!("Could not write {}: {e}", path.display()))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn saving_replaces_only_the_same_output() {
+        let old = "DP-1 1920x1080 60.00\nHDMI-1 1280x720 75.00\n";
+        assert_eq!(
+            updated_choices(old, "DP-1", "2560x1440", "165.00"),
+            "HDMI-1 1280x720 75.00\nDP-1 2560x1440 165.00\n"
+        );
+    }
 
     #[test]
     fn parses_connected_monitor_modes_and_current_rate() {

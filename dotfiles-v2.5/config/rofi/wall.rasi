@@ -1,0 +1,7 @@
+@import "mono.rasi"
+window { width: 100%; location: south; anchor: south; border-radius: 0; }
+mainbox { padding: 18px 24px; children: [ inputbar, listview ]; }
+listview { lines: 1; columns: 5; flow: horizontal; spacing: 14px; }
+element { orientation: vertical; padding: 10px; spacing: 8px; border-radius: 12px; }
+element-icon { size: 230px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; }
